@@ -1,4 +1,4 @@
-FROM nginx
+FROM ngnix
 EXPOSE 80
 MAINTAINER Divya
 LABEL ngnix app
