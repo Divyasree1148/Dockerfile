@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flight Ticket Booking</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --primary: #0f52ba;
+      --primary-hover: #0b3d8c;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --radius: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .booking-card {
+      background: var(--card);
+      width: 100%;
+      max-width: 720px;
+      border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      padding: 32px;
+    }
+
+    .booking-header {
+      margin-bottom: 24px;
+    }
+
+    .booking-header h1 {
+      font-size: 1.65rem;
+      margin-bottom: 6px;
+    }
+
+    .booking-header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .trip-types {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .trip-types label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .full-width {
+      grid-column: 1 / -1;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 0.95rem;
+      color: var(--text);
+      background: #fff;
+    }
+
+    input:focus,
+    select:focus {
+      outline: 2px solid rgba(15, 82, 186, 0.25);
+      border-color: var(--primary);
+    }
+
+    .section-divider {
+      grid-column: 1 / -1;
+      border-top: 1px solid #e2e8f0;
+      margin: 6px 0;
+      padding-top: 14px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    button[type="submit"] {
+      grid-column: 1 / -1;
+      margin-top: 8px;
+      padding: 14px;
+      border: none;
+      border-radius: var(--radius);
+      background: var(--primary);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    button[type="submit"]:hover {
+      background: var(--primary-hover);
+    }
+
+    #summary {
+      display: none;
+      margin-top: 24px;
+      padding: 18px;
+      border-radius: var(--radius);
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 600px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .booking-card {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="booking-card">
+    <header class="booking-header">
+      <h1>Book Your Flight</h1>
+      <p>Enter your route, travel dates, and passenger details.</p>
+    </header>
+
+    <form id="flight-form" class="grid">
+      <div class="trip-types full-width">
+        <label>
+          <input type="radio" name="tripType" value="round-trip" checked />
+          Round Trip
+        </label>
+        <label>
+          <input type="radio" name="tripType" value="one-way" />
+          One Way
+        </label>
+      </div>
+
+      <div class="field">
+        <label for="origin">From (City or IATA Code)</label>
+        <input type="text" id="origin" name="origin" placeholder="e.g., RDU or Raleigh" required />
+      </div>
+
+      <div class="field">
+        <label for="destination">To (City or IATA Code)</label>
+        <input type="text" id="destination" name="destination" placeholder="e.g., JFK or New York" required />
+      </div>
+
+      <div class="field">
+        <label for="departDate">Departure Date</label>
+        <input type="date" id="departDate" name="departDate" required />
+      </div>
+
+      <div class="field" id="returnField">
+        <label for="returnDate">Return Date</label>
+        <input type="date" id="returnDate" name="returnDate" required />
+      </div>
+
+      <div class="field">
+        <label for="adults">Adults (12+)</label>
+        <select id="adults" name="adults">
+          <option value="1" selected>1 Adult</option>
+          <option value="2">2 Adults</option>
+          <option value="3">3 Adults</option>
+          <option value="4">4 Adults</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="cabinClass">Cabin Class</label>
+        <select id="cabinClass" name="cabinClass">
+          <option value="Economy" selected>Economy</option>
+          <option value="Premium Economy">Premium Economy</option>
+          <option value="Business">Business</option>
+          <option value="First">First Class</option>
+        </select>
+      </div>
+
+      <div class="section-divider">Primary Passenger Details</div>
+
+      <div class="field">
+        <label for="fullName">Full Name (as on ID/Passport)</label>
+        <input type="text" id="fullName" name="fullName" placeholder="Alex Morgan" required />
+      </div>
+
+      <div class="field">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="alex@example.com" required />
+      </div>
+
+      <button type="submit">Search & Review Booking</button>
+    </form>
+
+    <section id="summary" aria-live="polite"></section>
+  </main>
+
+  <script>
+    const form = document.getElementById("flight-form");
+    const tripRadios = document.querySelectorAll('input[name="tripType"]');
+    const returnField = document.getElementById("returnField");
+    const returnDateInput = document.getElementById("returnDate");
+    const departDateInput = document.getElementById("departDate");
+    const summaryBox = document.getElementById("summary");
+
+    // Set minimum departure date to today
+    const today = new Date().toISOString().split("T")[0];
+    departDateInput.min = today;
+    returnDateInput.min = today;
+
+    departDateInput.addEventListener("change", () => {
+      returnDateInput.min = departDateInput.value || today;
+      if (returnDateInput.value && returnDateInput.value < departDateInput.value) {
+        returnDateInput.value = departDateInput.value;
+      }
+    });
+
+    tripRadios.forEach((radio) => {
+      radio.addEventListener("change", () => {
+        const isOneWay = radio.value === "one-way" && radio.checked;
+        returnField.style.display = isOneWay ? "none" : "flex";
+        returnDateInput.required = !isOneWay;
+        if (isOneWay) returnDateInput.value = "";
+      });
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const tripType = data.get("tripType");
+
+      if (tripType === "round-trip" && data.get("returnDate") < data.get("departDate")) {
+        alert("Return date must be on or after the departure date.");
+        return;
+      }
+
+      summaryBox.style.display = "block";
+      summaryBox.innerHTML = `
+        <strong>Booking Request Summary</strong><br />
